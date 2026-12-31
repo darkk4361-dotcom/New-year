@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>สวัสดีปีใหม่ 2570</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#fff;--card:#fffdf8;--ink:#5b2a48;--pink:#ef5f8f;--butter:#ffd66b}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Mali,"Noto Sans Thai",sans-serif;text-align:center;padding:32px 18px;overflow-x:hidden}
+main{max-width:420px;margin:auto}
+h1{font-size:2rem;line-height:1.4;margin:0 0 8px}
+[hidden]{display:none!important}
+button{font:600 1rem Mali,sans-serif;border:0;border-radius:99px;padding:12px 26px;background:var(--pink);color:#fff;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+.bunny{width:120px;height:96px;margin:56px auto 0;background:#fff;border-radius:50%;position:relative;box-shadow:inset 0 -6px 0 #f3dbe4}
+.bunny:before,.bunny:after{content:"";position:absolute;width:30px;height:70px;top:-50px;border-radius:50%;background:#ffb8cf;border:7px solid #fff;z-index:-1}
+.bunny:before{left:20px;transform:rotate(-10deg)}.bunny:after{right:20px;transform:rotate(10deg)}
+.bunny{z-index:0;isolation:isolate}
+.bunny i{position:absolute;top:40px;width:10px;height:13px;border-radius:50%;background:#4a2339;left:34px}
+.bunny i+i{left:76px}
+.bunny b{position:absolute;top:56px;left:20px;right:20px;color:var(--pink);display:flex;justify-content:space-between;font-size:1.3rem}
+#env{display:block;width:240px;height:160px;margin:24px auto 12px;border-radius:14px;padding:0;position:relative;background:var(--card);box-shadow:0 8px 0 #e79ab5;animation:wig 2s infinite}
+#env:before{content:"";position:absolute;inset:0;background:#ffc1d5;clip-path:polygon(0 0,100% 0,50% 62%);border-radius:14px}
+#env span{position:absolute;left:92px;top:68px;font-size:44px;line-height:1;color:var(--pink)}
+@keyframes wig{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-4deg)}92%{transform:rotate(4deg)}}
+.letter{background:var(--card);border-radius:28px;padding:26px 22px;margin:20px 0;border:3px dashed var(--pink);line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.fly{position:fixed;bottom:-40px;pointer-events:none;animation:up 4s ease-in forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+form{text-align:left;margin-top:20px}
+input,textarea{display:block;width:100%;font:1rem Mali,sans-serif;padding:10px;margin:4px 0 12px;border-radius:12px;border:2px solid var(--pink);background:var(--card);color:var(--ink)}
+.link{background:none;color:var(--ink);text-decoration:underline;margin-top:12px}
+@media(prefers-reduced-motion:reduce){#env{animation:none}.fly{display:none}}
+.deco{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.deco span{position:absolute;font-size:26px;opacity:.55}
+#photo{display:block;width:230px;max-width:100%;margin:0 auto 16px;padding:10px 10px 34px;background:#fff;box-shadow:0 4px 16px #e79ab588;transform:rotate(-3deg)}
+body{isolation:isolate}
+</style>
+</head>
+<body>
+<div class="deco" aria-hidden="true"><span style="top:4%;left:6%;color:#ff9dbb">✿</span><span style="top:8%;left:84%;color:#ffc93c">★</span><span style="top:28%;left:3%;color:#ef5f8f">♥</span><span style="top:20%;left:82%;color:#bfe3ff">☁</span><span style="top:52%;left:90%;color:#c9a7ff">✿</span><span style="top:60%;left:5%;color:#8fdcc0">★</span><span style="top:78%;left:85%;color:#ff9dbb">♥</span><span style="top:88%;left:8%;color:#bfe3ff">☁</span><span style="top:94%;left:70%;color:#ffc93c">✿</span></div>
+<main>
+<div class="bunny" aria-hidden="true"><i></i><i></i><b><span>●</span><span>●</span></b></div>
+<section id="closed">
+<h1>มีจดหมายถึง<br><span class="to"></span></h1>
+<button id="env" aria-label="เปิดจดหมาย"><span>♥</span></button>
+<p>แตะซองเพื่อเปิดนะ</p>
+</section>
+<section id="open" hidden>
+<h1>สวัสดีปีใหม่ 2570<br><span class="to"></span></h1>
+<img id="photo" alt="รูปในการ์ด" hidden><div class="letter"><div id="msg"></div><p>จาก <span id="from"></span></p></div>
+<button id="more">ส่งหัวใจอีกรอบ</button>
+</section>
+<button id="edit" class="link" hidden>แต่งการ์ด</button>
+<form id="form" hidden>
+<label>ชื่อคนรับ<input name="to" maxlength="60"></label>
+<label>คำอวยพร<textarea name="msg" rows="8" maxlength="1500"></textarea></label>
+<label>ชื่อคนส่ง<input name="from" maxlength="60"></label>
+<label>รูปภาพ<input type="file" id="pic" accept="image/*"></label>
+<button type="button" id="nopic" class="link">ลบรูป</button><br>
+<button>ดูตัวอย่าง</button> <button type="button" id="dl">ดาวน์โหลดการ์ดส่งให้เธอ</button>
+<p id="status" role="status"></p>
+</form>
+</main>
+<script type="application/json" id="data">{"final":false,"to":"คนน่ารัก","from":"คนที่แอบยิ้มตอนคิดถึงเธอ","msg":"ปีใหม่นี้ขอให้เธอเจอแต่เรื่องดีๆ\nตื่นมาก็สดใส กินอะไรก็อร่อย\nงานราบรื่น เงินไหลมา สุขภาพแข็งแรง\n\nวันไหนเหนื่อยก็ขอให้มีคนคอยกอดใจ\nและถ้าไม่ว่าอะไร...\nปีนี้เราขอเป็นคนนั้นได้ไหม ♡","photo":""}</script>
+<script>
+var source=document.documentElement.outerHTML+"";
+var $=function(s){return document.querySelector(s)},f=$("#form"),card=JSON.parse($("#data").textContent);
+function show(){document.querySelectorAll(".to").forEach(function(e){e.textContent=card.to});$("#msg").textContent=card.msg;$("#from").textContent=card.from;var p=$("#photo");p.hidden=!card.photo;if(card.photo)p.src=card.photo}
+function hearts(){for(var i=0;i<28;i++){var s=document.createElement("span");s.className="fly";s.textContent=["♥","✿","★"][i%3];s.style.cssText="left:"+Math.random()*95+"vw;font-size:"+(16+Math.random()*24)+"px;animation-delay:"+Math.random()*1.5+"s;color:"+["#ef5f8f","#ffb02e","#a77bf3"][i%3];document.body.appendChild(s);setTimeout(function(e){e.remove()},6000,s)}}
+function read(){["to","msg","from"].forEach(function(k){card[k]=f.elements[k].value})}
+$("#env").onclick=function(){$("#closed").hidden=true;$("#open").hidden=false;hearts()};
+$("#more").onclick=hearts;
+$("#edit").hidden=card.final;
+$("#edit").onclick=function(){f.hidden=!f.hidden;["to","msg","from"].forEach(function(k){f.elements[k].value=card[k]})};
+f.onsubmit=function(e){e.preventDefault();read();show();$("#closed").hidden=true;$("#open").hidden=false;scrollTo(0,0)};
+$("#pic").onchange=function(){var file=this.files[0];if(!file)return;var u=URL.createObjectURL(file),img=new Image();img.onload=function(){var k=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);card.photo=c.toDataURL("image/jpeg",.82);URL.revokeObjectURL(u);show();$("#status").textContent="ใส่รูปแล้ว"};img.onerror=function(){$("#status").textContent="เปิดรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG"};img.src=u};
+$("#nopic").onclick=function(){card.photo="";$("#pic").value="";show()};
+$("#dl").onclick=function(){read();var json=JSON.stringify(Object.assign({},card,{final:true})).replace(/</g,"\\u003c");var html="<!doctype html>\n"+source.replace(/(<script type="application\/json" id="data">)[\s\S]*?(<\/script>)/,function(m,a,b){return a+json+b});var l=document.createElement("a");l.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));l.download="index.html";document.body.appendChild(l);l.click();l.remove()};
+show();
+</script>
+</body>
+</html>
